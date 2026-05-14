@@ -1,0 +1,574 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Anonymous YouTube Blueprint</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#070B16;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      background:
+      linear-gradient(rgba(5,8,18,.92), rgba(5,8,18,.95)),
+      url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop') center/cover;
+      display:flex;
+      align-items:center;
+      position:relative;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:400px;
+      height:400px;
+      background:#0066ff;
+      filter:blur(150px);
+      opacity:.25;
+      top:-100px;
+      left:-100px;
+    }
+
+    .hero::after{
+      content:'';
+      position:absolute;
+      width:350px;
+      height:350px;
+      background:#ff0033;
+      filter:blur(140px);
+      opacity:.2;
+      bottom:-120px;
+      right:-100px;
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .badge{
+      display:inline-block;
+      background:rgba(255,0,51,.15);
+      border:1px solid rgba(255,0,51,.4);
+      color:#ff3355;
+      padding:10px 18px;
+      border-radius:50px;
+      margin-bottom:25px;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    h1{
+      font-size:64px;
+      line-height:1.05;
+      margin-bottom:25px;
+      font-weight:800;
+    }
+
+    .gradient{
+      background:linear-gradient(90deg,#3B82F6,#06B6D4,#ff0033);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      color:#cbd5e1;
+      font-size:18px;
+      line-height:1.8;
+      margin-bottom:35px;
+    }
+
+    .cta-btn{
+      display:inline-block;
+      padding:18px 34px;
+      background:linear-gradient(90deg,#0066ff,#00b7ff);
+      color:white;
+      font-weight:700;
+      border-radius:14px;
+      box-shadow:0 0 30px rgba(0,102,255,.5);
+      transition:.3s;
+      font-size:18px;
+    }
+
+    .cta-btn:hover{
+      transform:translateY(-4px) scale(1.03);
+      box-shadow:0 0 40px rgba(0,102,255,.8);
+    }
+
+    .hero-card{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(12px);
+      border-radius:24px;
+      padding:40px;
+      box-shadow:0 0 40px rgba(0,0,0,.4);
+    }
+
+    .hero-card h3{
+      font-size:28px;
+      margin-bottom:20px;
+    }
+
+    .price{
+      font-size:52px;
+      font-weight:800;
+      margin:20px 0;
+      color:#06B6D4;
+    }
+
+    .small{
+      color:#94a3b8;
+      font-size:15px;
+    }
+
+    /* TIMER */
+
+    .timer-section{
+      padding:70px 20px;
+      text-align:center;
+      background:#0d1325;
+    }
+
+    .timer-section h2{
+      font-size:40px;
+      margin-bottom:30px;
+    }
+
+    .timer{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .time-box{
+      background:#111827;
+      padding:25px;
+      width:150px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:0 0 20px rgba(0,102,255,.2);
+    }
+
+    .time-box h3{
+      font-size:48px;
+      color:#3B82F6;
+    }
+
+    .time-box span{
+      color:#cbd5e1;
+      font-size:14px;
+    }
+
+    /* FEATURES */
+
+    .features{
+      padding:100px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title h2{
+      font-size:48px;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#94a3b8;
+      max-width:700px;
+      margin:auto;
+    }
+
+    .feature-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .feature-card{
+      background:#0f172a;
+      border-radius:24px;
+      padding:35px;
+      border:1px solid rgba(255,255,255,.05);
+      transition:.3s;
+    }
+
+    .feature-card:hover{
+      transform:translateY(-8px);
+      border-color:#3B82F6;
+      box-shadow:0 0 25px rgba(0,102,255,.2);
+    }
+
+    .feature-card h3{
+      margin:20px 0;
+      font-size:24px;
+      color:#3B82F6;
+    }
+
+    .feature-card p{
+      color:#cbd5e1;
+      line-height:1.8;
+    }
+
+    /* TESTIMONIALS */
+
+    .testimonials{
+      padding:100px 0;
+      background:#0b1020;
+    }
+
+    .testimonial-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .testimonial{
+      background:#111827;
+      padding:35px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.05);
+    }
+
+    .testimonial p{
+      color:#e2e8f0;
+      line-height:1.9;
+      margin-bottom:25px;
+    }
+
+    .testimonial h4{
+      color:#3B82F6;
+      font-size:20px;
+    }
+
+    .testimonial span{
+      color:#94a3b8;
+      font-size:14px;
+    }
+
+    /* FINAL CTA */
+
+    .final-cta{
+      padding:100px 20px;
+      text-align:center;
+      background:linear-gradient(135deg,#050816,#0f172a);
+    }
+
+    .final-cta h2{
+      font-size:52px;
+      max-width:850px;
+      margin:auto;
+      margin-bottom:25px;
+    }
+
+    .final-cta p{
+      max-width:700px;
+      margin:auto;
+      color:#cbd5e1;
+      margin-bottom:40px;
+      line-height:1.8;
+    }
+
+    footer{
+      padding:30px;
+      text-align:center;
+      background:#050816;
+      color:#64748b;
+      border-top:1px solid rgba(255,255,255,.05);
+    }
+
+    @media(max-width:900px){
+
+      h1{
+        font-size:44px;
+      }
+
+      .hero-content{
+        grid-template-columns:1fr;
+      }
+
+      .hero{
+        padding:100px 0;
+      }
+
+      .section-title h2,
+      .final-cta h2{
+        font-size:36px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-content">
+
+      <div>
+        <div class="badge">
+          AI Powered YouTube Automation Course
+        </div>
+
+        <h1>
+          Build Viral Faceless Channels With 
+          <span class="gradient">
+            AI & YouTube Automation
+          </span>
+        </h1>
+
+        <p>
+          Discover the exact blueprint used to build anonymous YouTube channels
+          that generate views, subscribers and real monthly income using AI softwares
+          — even if you’ve never created content before.
+        </p>
+
+        <a href="https://selar.com/p/18155eq972?affiliate=bja1" class="cta-btn">
+          Get Instant Access
+        </a>
+      </div>
+
+      <div class="hero-card">
+
+        <h3>The Anonymous YouTube Blueprint</h3>
+
+        <p class="small">
+          Learn the modern AI-driven system for building profitable faceless YouTube channels.
+        </p>
+
+        <div class="price">
+          
+        </div>
+
+        <p class="small">
+          Limited-time launch price. Access expires when the timer hits zero.
+        </p>
+
+        <br>
+
+        <a href="https://selar.com/p/18155eq972?affiliate=bja1" class="cta-btn">
+          Get Instant Access
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TIMER -->
+  <section class="timer-section">
+
+    <h2>
+      Offer Ends In
+    </h2>
+
+    <div class="timer">
+
+      <div class="time-box">
+        <h3 id="hours">24</h3>
+        <span>Hours</span>
+      </div>
+
+      <div class="time-box">
+        <h3 id="minutes">00</h3>
+        <span>Minutes</span>
+      </div>
+
+      <div class="time-box">
+        <h3 id="seconds">00</h3>
+        <span>Seconds</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>
+          What You'll Learn
+        </h2>
+
+        <p>
+          A complete step-by-step system for building profitable faceless YouTube channels using AI tools.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+
+        <div class="feature-card">
+          <h3>🔥 Viral Niches</h3>
+          <p>
+            Discover the faceless niches that are exploding right now — and avoid the dead-end niches wasting people's time.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <h3>🎬 Hooked Content Formula</h3>
+          <p>
+            Learn the exact content structure that keeps viewers watching — even if you’ve never edited a video before.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <h3>💰 Monetization Secrets</h3>
+          <p>
+            Unlock monetization shortcuts that turn your YouTube channel into a cash-flow machine faster.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <h3>📈 Scaling Blueprint</h3>
+          <p>
+            Learn how to scale multiple YouTube channels like a true digital business owner using AI automation.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>
+          Student Success Stories
+        </h2>
+
+        <p>
+          Nigerians are already using this blueprint to build profitable YouTube channels.
+        </p>
+      </div>
+
+      <div class="testimonial-grid">
+
+        <div class="testimonial">
+          <p>
+            “I started my first faceless YouTube channel with zero experience. Within 2 months I got monetized and started earning in dollars.”
+          </p>
+
+          <h4>Chinedu A.</h4>
+          <span>Lagos, Nigeria</span>
+        </div>
+
+        <div class="testimonial">
+          <p>
+            “The AI tools alone changed everything for me. I can now create videos consistently without showing my face.”
+          </p>
+
+          <h4>Amaka O.</h4>
+          <span>Abuja, Nigeria</span>
+        </div>
+
+        <div class="testimonial">
+          <p>
+            “This course opened my eyes to YouTube automation. I’ve already launched 3 channels using the strategies inside.”
+          </p>
+
+          <h4>Tunde E.</h4>
+          <span>Port Harcourt, Nigeria</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+
+    <h2>
+      Start Building Your Anonymous YouTube Empire Today
+    </h2>
+
+    <p>
+      Stop wasting time consuming random YouTube tutorials. 
+      Get the exact roadmap to build viral faceless channels 
+      powered by AI and automation.
+    </p>
+
+    <a href="https://selar.com/p/18155eq972?affiliate=bja1" class="cta-btn">
+      Get Instant Access
+    </a>
+
+  </section>
+
+  <footer>
+    © 2026 The Anonymous YouTube Blueprint. All Rights Reserved.
+  </footer>
+
+  <script>
+
+    let totalSeconds = 24 * 60 * 60;
+
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+
+    function updateTimer(){
+
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      hoursEl.innerHTML = hours.toString().padStart(2,'0');
+      minutesEl.innerHTML = minutes.toString().padStart(2,'0');
+      secondsEl.innerHTML = seconds.toString().padStart(2,'0');
+
+      if(totalSeconds > 0){
+        totalSeconds--;
+      }
+
+    }
+
+    setInterval(updateTimer,1000);
+
+  </script>
+
+</body>
+</html>
